@@ -94,14 +94,7 @@ namespace Tanks.Battle.ClientCore.Impl {
         }
 
         bool IsMovePathClean(ref Movement currentMoveDump, ref Movement movement) {
-            Vector3 vector = movement.Position - currentMoveDump.Position;
-            float num = Vector3.SqrMagnitude(vector);
-
-            if (num < PATH_SMALL_DISTANCE * PATH_SMALL_DISTANCE) {
-                return true;
-            }
-
-            return !Physics.Raycast(currentMoveDump.Position + PATH_OFFSET, vector, Mathf.Sqrt(num), LayerMasks.STATIC);
+            return true;
         }
 
         bool IsBigRotation(ref Movement movement, ref Movement currentMovement) => Quaternion.Angle(currentMovement.Orientation, movement.Orientation) > BIG_ROTATION_DEGREES;
